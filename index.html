@@ -3,25 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaScript Basics - Interactive Web Page</title>
+    <title>Vue.js Basics - Interactive App</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 <body>
-    <h1>Hello Hackathon!</h1>
-    
-    <p id="mainText">Welcome to JavaScript! This text can be changed dynamically.</p>
-    
-    <button id="changeTextBtn">Click Me</button>
-    
-    <!-- TODO: Add another button with id="alertBtn" that will show an alert -->
-    <!-- Example: <button id="alertBtn">Show Alert</button> -->
-    
-    <!-- TODO: Add an input field where users can type their name -->
-    <!-- Example: <input type="text" id="nameInput" placeholder="Enter your name"> -->
-    
-    <!-- TODO: Add a div with id="output" to display dynamic content -->
-    <!-- Example: <div id="output"></div> -->
+    <div id="app">
+        <h1>{{ message }}</h1>
+        <!-- TODO: Change the default message in app.js -->
+        
+        <div class="input-section">
+            <input type="text" v-model="name" placeholder="Enter your name" />
+            <p>Hello, {{ name }}!</p>
+            <!-- TODO: Initialize 'name' property in app.js -->
+        </div>
+        
+        <div class="list-section">
+            <h2>My Favorite Things:</h2>
+            <ul>
+                <li v-for="(item, index) in items" :key="index">
+                    {{ item }}
+                </li>
+            </ul>
+            <!-- TODO: Add at least 3 items in the items array in app.js -->
+        </div>
+        
+        <div class="counter-section">
+            <h2>Interactive Counter:</h2>
+            <counter-button></counter-button>
+            <!-- TODO: Customize the counter button component in app.js -->
+        </div>
+        
+        <!-- TODO: Add another section with a new Vue feature -->
+        <!-- Ideas: v-if/v-show, computed properties, methods -->
+    </div>
 
-    <script src="script.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

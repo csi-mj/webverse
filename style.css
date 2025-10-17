@@ -1,82 +1,150 @@
-/* JavaScript Basics - Basic Styling */
+/* Vue.js Basics - App Styling */
 
-/* TODO: Change the background-color of the body */
+/* TODO: Change the background-color and font-family */
 body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    margin-top: 50px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
     padding: 20px;
-    background-color: #f0f0f0;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+#app {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 h1 {
-    color: #333;
+    text-align: center;
+    color: #42b883;
     font-size: 2.5em;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
 }
 
-p {
-    font-size: 1.2em;
-    color: #666;
-    margin: 20px 0;
-    padding: 15px;
-    background-color: white;
+h2 {
+    color: #35495e;
+    border-bottom: 2px solid #42b883;
+    padding-bottom: 5px;
+}
+
+/* Input section styling */
+.input-section {
+    margin: 30px 0;
+    padding: 20px;
+    background-color: #f8f9fa;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
 }
 
-/* TODO: Style the buttons - try changing colors, padding, or adding hover effects */
-button {
-    background-color: #007bff;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    font-size: 1em;
-    border-radius: 6px;
-    cursor: pointer;
-    margin: 10px;
-    transition: background-color 0.3s;
-}
-
-button:hover {
-    background-color: #0056b3;
-}
-
-/* TODO: Style the input field */
+/* TODO: Style the input field - change colors, padding, border */
 input[type="text"] {
-    padding: 10px;
-    font-size: 1em;
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
     border: 2px solid #ddd;
-    border-radius: 4px;
-    margin: 10px;
-    width: 200px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
 }
 
 input[type="text"]:focus {
     outline: none;
-    border-color: #007bff;
+    border-color: #42b883;
 }
 
-/* TODO: Style the output div for displaying dynamic content */
-#output {
-    margin-top: 20px;
-    padding: 15px;
-    background-color: #e9ecef;
+/* List section styling */
+.list-section {
+    margin: 30px 0;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+/* TODO: Style the list items - change colors, spacing, add icons */
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background-color: white;
+    margin: 8px 0;
+    padding: 12px;
     border-radius: 6px;
-    min-height: 30px;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+    border-left: 4px solid #42b883;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* TODO: Add your own creative styles here! */
+/* Counter section styling */
+.counter-section {
+    margin: 30px 0;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* TODO: Style the button - change colors, size, hover effects */
+button {
+    background-color: #42b883;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 1.1em;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #369870;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Greeting text styling */
+p {
+    font-size: 1.2em;
+    margin: 15px 0;
+}
+
+/* TODO: Add your own custom styles here! */
 /* Ideas:
    - Add animations or transitions
-   - Create different button styles
-   - Add borders or shadows
-   - Change fonts or colors
-   - Make it responsive for mobile
+   - Create different color themes
+   - Add responsive design for mobile
+   - Style components differently
+   - Add gradients or patterns
 */
+
+/* TODO: Add styles for new components you create */
+.greeting-card {
+    background-color: #e8f5e8;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 10px 0;
+    border: 1px solid #42b883;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    #app {
+        margin: 10px;
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    input[type="text"] {
+        font-size: 1em;
+    }
+}
