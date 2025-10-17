@@ -1,106 +1,106 @@
-/* Vue.js Basics - App Styling */
+/* Vue.js + Firebase Guestbook Styling */
 
-/* TODO: Change the background-color and font-family */
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    padding: 20px;
-    background-color: #f5f5f5;
-    color: #333;
+/* TODO: Change the color scheme to match your preferences */
+:root {
+    --primary-color: #42b883;
+    --secondary-color: #35495e;
+    --background-color: #f5f5f5;
+    --card-background: #ffffff;
+    --text-color: #333333;
+    --border-color: #dddddd;
+    --success-color: #4caf50;
+    --error-color: #f44336;
 }
 
-#app {
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
     max-width: 800px;
     margin: 0 auto;
-    padding: 20px;
-    background-color: white;
-    border-radius: 10px;
+    background-color: var(--card-background);
+    border-radius: 12px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 30px;
 }
 
 h1 {
     text-align: center;
-    color: #42b883;
+    color: var(--primary-color);
     font-size: 2.5em;
-    margin-bottom: 30px;
-}
-
-h2 {
-    color: #35495e;
-    border-bottom: 2px solid #42b883;
-    padding-bottom: 5px;
-}
-
-/* Input section styling */
-.input-section {
-    margin: 30px 0;
-    padding: 20px;
-    background-color: #f8f9fa;
-    border-radius: 8px;
-}
-
-/* TODO: Style the input field - change colors, padding, border */
-input[type="text"] {
-    width: 100%;
-    padding: 12px;
-    font-size: 1.1em;
-    border: 2px solid #ddd;
-    border-radius: 6px;
     margin-bottom: 10px;
-    box-sizing: border-box;
+    font-weight: 700;
+}
+
+/* Vue.js transition animations */
+.v-enter-active, .v-leave-active {
+    transition: opacity 0.3s ease;
+}
+
+.v-enter-from, .v-leave-to {
+    opacity: 0;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+/* Form Styling */
+.message-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 40px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+/* TODO: Style the input fields - change colors, padding, borders */
+input[type="text"] {
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
 }
 
 input[type="text"]:focus {
     outline: none;
-    border-color: #42b883;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
 }
 
-/* List section styling */
-.list-section {
-    margin: 30px 0;
-    padding: 20px;
-    background-color: #f8f9fa;
-    border-radius: 8px;
-}
-
-/* TODO: Style the list items - change colors, spacing, add icons */
-ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-li {
-    background-color: white;
-    margin: 8px 0;
-    padding: 12px;
-    border-radius: 6px;
-    border-left: 4px solid #42b883;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* Counter section styling */
-.counter-section {
-    margin: 30px 0;
-    padding: 20px;
-    background-color: #f8f9fa;
-    border-radius: 8px;
-    text-align: center;
-}
-
-/* TODO: Style the button - change colors, size, hover effects */
+/* TODO: Style the send button - change colors, hover effects */
 button {
-    background-color: #42b883;
+    padding: 12px 24px;
+    background-color: var(--primary-color);
     color: white;
     border: none;
-    padding: 15px 25px;
-    font-size: 1.1em;
     border-radius: 6px;
+    font-size: 1em;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
 button:hover {
-    background-color: #369870;
+    background-color: var(--secondary-color);
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
@@ -109,42 +109,237 @@ button:active {
     transform: translateY(0);
 }
 
-/* Greeting text styling */
-p {
-    font-size: 1.2em;
-    margin: 15px 0;
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
 }
 
-/* TODO: Add your own custom styles here! */
-/* Ideas:
-   - Add animations or transitions
-   - Create different color themes
-   - Add responsive design for mobile
-   - Style components differently
-   - Add gradients or patterns
-*/
+/* Messages Container */
+.messages-container {
+    margin-top: 30px;
+}
 
-/* TODO: Add styles for new components you create */
-.greeting-card {
-    background-color: #e8f5e8;
-    padding: 15px;
+.messages-container h2 {
+    color: var(--text-color);
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+/* Messages List */
+.messages-list {
+    list-style: none;
+    max-height: 500px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
-    margin: 10px 0;
-    border: 1px solid #42b883;
+    background-color: #fafafa;
 }
 
-/* Responsive design */
+/* TODO: Style individual message items */
+.message-item {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: white;
+    margin-bottom: 1px;
+    transition: background-color 0.2s ease;
+}
+
+.message-item:hover {
+    background-color: #f0f8ff;
+}
+
+.message-item:last-child {
+    border-bottom: none;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.message-name {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1em;
+}
+
+.message-time {
+    color: #888;
+    font-size: 0.85em;
+    font-style: italic;
+}
+
+.message-content {
+    color: var(--text-color);
+    font-size: 1em;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+/* Loading and Empty States */
+.loading-message {
+    padding: 20px;
+    text-align: center;
+    color: #888;
+    font-style: italic;
+}
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: #888;
+}
+
+/* TODO: Add responsive design for mobile devices */
 @media (max-width: 600px) {
-    #app {
+    .container {
         margin: 10px;
-        padding: 15px;
+        padding: 20px;
     }
     
     h1 {
         font-size: 2em;
     }
     
-    input[type="text"] {
-        font-size: 1em;
+    .message-form {
+        padding: 15px;
+    }
+    
+    input[type="text"], button {
+        padding: 10px 12px;
+    }
+    
+    .message-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
     }
 }
+
+/* TODO: Add animations for new messages */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-item.new {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* TODO: Add custom scrollbar styling */
+.messages-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.messages-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.messages-list::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.messages-list::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* TODO: Uncomment to style search input */
+/* .search-input {
+    width: 100%;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 25px;
+    font-size: 1em;
+    background-color: white;
+    transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(66, 184, 131, 0.1);
+} */
+
+/* TODO: Uncomment to style clear button */
+/* .clear-btn {
+    background-color: var(--error-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.clear-btn:hover {
+    background-color: #d32f2f;
+} */
+
+/* TODO: Uncomment to style delete buttons */
+/* .delete-btn {
+    background: none;
+    border: none;
+    color: var(--error-color);
+    cursor: pointer;
+    font-size: 1.2em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    transition: background-color 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: rgba(244, 67, 54, 0.1);
+} */
+
+/* TODO: Uncomment to style message stats */
+/* .message-stats {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: #666;
+} */
+
+/* TODO: Add your own creative styles here! */
+/* Ideas:
+   - Add gradient backgrounds
+   - Create different message bubble styles
+   - Add user avatars
+   - Implement dark mode
+   - Add message reactions
+   - Create typing indicators
+*/
