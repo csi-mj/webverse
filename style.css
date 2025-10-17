@@ -1,87 +1,82 @@
-/* Basic body styling */
+/* JavaScript Basics - Basic Styling */
+
+/* TODO: Change the background-color of the body */
 body {
     font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    line-height: 1.6;
-    color: #333;
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    background-color: #f0f0f0;
 }
 
-/* TODO: Change the background-color of the header */
-header {
-    background-color: lightblue;
-    text-align: center;
-    padding: 20px;
+h1 {
+    color: #333;
+    font-size: 2.5em;
     margin-bottom: 20px;
 }
 
-/* TODO: Add your own font-size or color for the h1 */
-h1 {
-    font-size: 2em;
-    margin: 0;
-}
-
-/* Main section styling */
-section {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-    text-align: center;
-}
-
-/* TODO: Style the paragraph text - try changing font-size, color, or text-align */
 p {
-    font-size: 1.1em;
-    margin: 15px 0;
-}
-
-/* Image placeholder styling */
-.image-placeholder {
-    border: 2px dashed #ccc;
-    padding: 40px;
+    font-size: 1.2em;
+    color: #666;
     margin: 20px 0;
-    background-color: #f9f9f9;
+    padding: 15px;
+    background-color: white;
     border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/* TODO: Style your links - try changing color, text-decoration, or hover effects */
-a {
-    color: #007bff;
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-/* TODO: Style your button - try changing background-color, padding, border, or border-radius */
+/* TODO: Style the buttons - try changing colors, padding, or adding hover effects */
 button {
     background-color: #007bff;
     color: white;
-    padding: 10px 20px;
     border: none;
-    border-radius: 5px;
-    cursor: pointer;
+    padding: 12px 24px;
     font-size: 1em;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 10px;
+    transition: background-color 0.3s;
 }
 
 button:hover {
     background-color: #0056b3;
 }
 
-/* Footer styling */
-footer {
-    background-color: #f8f9fa;
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
-    border-top: 1px solid #ddd;
+/* TODO: Style the input field */
+input[type="text"] {
+    padding: 10px;
+    font-size: 1em;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    margin: 10px;
+    width: 200px;
 }
 
-/* TODO: Try adding your own CSS rules here! */
-/* Examples:
-   - Change the overall background color of the page
-   - Add a border or shadow to the main section
-   - Style the header differently
+input[type="text"]:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* TODO: Style the output div for displaying dynamic content */
+#output {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e9ecef;
+    border-radius: 6px;
+    min-height: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* TODO: Add your own creative styles here! */
+/* Ideas:
    - Add animations or transitions
+   - Create different button styles
+   - Add borders or shadows
+   - Change fonts or colors
+   - Make it responsive for mobile
 */
