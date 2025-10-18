@@ -3,25 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaScript Basics - Interactive Web Page</title>
+    <title>Firebase Guestbook</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Hello Hackathon!</h1>
-    
-    <p id="mainText">Welcome to JavaScript! This text can be changed dynamically.</p>
-    
-    <button id="changeTextBtn">Click Me</button>
-    
-    <!-- TODO: Add another button with id="alertBtn" that will show an alert -->
-    <!-- Example: <button id="alertBtn">Show Alert</button> -->
-    
-    <!-- TODO: Add an input field where users can type their name -->
-    <!-- Example: <input type="text" id="nameInput" placeholder="Enter your name"> -->
-    
-    <!-- TODO: Add a div with id="output" to display dynamic content -->
-    <!-- Example: <div id="output"></div> -->
+    <div class="container">
+        <!-- TODO: Change the title to your team name -->
+        <h1>Welcome to Our Guestbook!</h1>
+        <p>Leave a message and see it appear in real-time!</p>
 
-    <script src="script.js"></script>
+        <div class="form-section">
+            <input type="text" id="nameInput" placeholder="Your name" maxlength="50">
+            <input type="text" id="messageInput" placeholder="Your message" maxlength="200">
+            <!-- TODO: Change the button text to something fun -->
+            <button id="sendButton">Send Message</button>
+        </div>
+
+        <div class="messages-section">
+            <h2>Messages</h2>
+            <div id="messagesList">
+                <p class="loading">Loading messages...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TODO: Add your Firebase config in app.js -->
+    <script type="module" src="app.js"></script>
 </body>
 </html>
